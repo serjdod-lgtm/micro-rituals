@@ -2,98 +2,28 @@
   'use strict';
 
   const templates = window.ritualTemplates;
-  const categories = ['Все', 'Креаторы', 'Учёба', 'Фриланс и работа', 'Утро и фокус', 'Своё'];
+  const categories = ["All", "Creators", "Study", "Freelance & work", "Morning & focus", "Personal"];
   const soundTypes = ['start', 'step', 'alert', 'finish'];
   const storageKey = 'quiet-hour-custom-rituals';
   const completedKey = 'quiet-hour-completed-count';
-  const english = {
-    'Micro Rituals': 'Micro Rituals', 'Micro Rituals — к шаблонам': 'Micro Rituals — back to rituals',
-    'Micro Rituals — чек-листы с таймером и ритуалы для фокуса': 'Micro Rituals — Timed Checklists & Focus Routines',
-    'МАЛЕНЬКИЕ ШАГИ. БОЛЬШИЕ ПЕРЕМЕНЫ.': 'SMALL STEPS. BIG CHANGES.',
-    'Немного времени для важного': 'A little time for what matters',
-    'Микро-ритуалы': 'Micro Rituals', 'для фокуса каждый день.': 'for everyday focus.',
-    'Пошаговые чек-листы с таймером и звуковыми сигналами, мгновенным обменом по ссылке и экспортом PDF в форматах A4 / US Letter.': 'Timed step-by-step checklists with audio cues, instant link sharing, and A4 / US Letter PDF export.',
-    '+ Создать свой ритуал': '+ Create your own ritual', 'Найдите свой момент': 'Find your moment',
-    'Библиотека ритуалов': 'Ritual library', 'Поиск по названию': 'Search by title',
-    'Найти ритуал...': 'Find a ritual...', 'Категории ритуалов': 'Ritual categories',
-    'Выберите то, что нужно сейчас': 'Choose what you need right now',
-    'Ничего не найдено. Попробуйте другой запрос или категорию.': 'Nothing found. Try another search or category.',
-    'Назад к шаблонам': 'Back to rituals', '✏️ Редактировать': '✏️ Edit',
-    '🔗 Поделиться': '🔗 Share', 'Сохранить к себе': 'Save to my rituals',
-    'Удалить ритуал': 'Delete ritual', '🖨️ Печать / PDF': '🖨️ Print / PDF',
-    'Формат страницы': 'Paper size', 'Распечатать / Сохранить PDF': 'Print / Save PDF',
-    'Локальная ссылка работает только там, где доступен этот файл. Для обмена между устройствами разместите приложение на сайте.': 'A local link works only where this file is available. To share across devices, host the app on a website.',
-    'ВАШ МОМЕНТ': 'YOUR MOMENT', 'Оставшееся время': 'Time remaining',
-    'Всё готово, когда готовы вы': 'Ready whenever you are', 'Общий прогресс': 'Overall progress',
-    'Следующий шаг →': 'Next step →', 'Сбросить': 'Reset', 'Шаг за шагом': 'Step by step',
-    'Ваш ритуал': 'Your ritual', 'Отметьте выполненный шаг или выберите любой из списка.': 'Check off a completed step or select any step in the list.',
-    '← Отменить и вернуться': '← Cancel and go back', 'Ваше время, ваши правила': 'Your time, your rules',
-    'Новый ритуал': 'New ritual', 'Редактировать ритуал': 'Edit ritual',
-    'Соберите небольшие шаги в ритуал, который подходит именно вам.': 'Bring small steps together into a ritual that works for you.',
-    'Название ритуала': 'Ritual title', 'Например, спокойное утро': 'For example, a calm morning',
-    'Категория': 'Category', 'Короткое описание': 'Short description', 'Для чего этот ритуал?': 'What is this ritual for?',
-    'Шаги ритуала': 'Ritual steps', '+ Добавить шаг': '+ Add a step', 'Сохранить ритуал': 'Save ritual',
-    'Создано для маленьких пауз и больших идей.': 'Made for small pauses and big ideas.',
-    'Все': 'All', ...window.ritualCategoryTranslations,
-    'Мой': 'Mine', 'Ритуалов: {count}': 'Rituals: {count}',
-    'мин': 'min', 'сек': 'sec', 'шаг': 'step', 'шага': 'steps', 'шагов': 'steps',
-    'Звук недоступен в этом браузере.': 'Sound is unavailable in this browser.',
-    'Не удалось воспроизвести звук.': 'Could not play the sound.',
-    '♫  Звук недоступен': '♫  Sound unavailable', '♫  Звук: Вкл': '♫  Sound: On', '♫  Звук: Выкл': '♫  Sound: Off',
-    'Не удалось воспроизвести звук в этом браузере.': 'Could not play sound in this browser.',
-    'До следующей встречи': 'Until next time', 'Не торопитесь, вы на верном пути': 'Take your time, you are doing great',
-    'Ритуал завершён': 'Ritual complete', 'Шаг {current} из {total}': 'Step {current} of {total}',
-    'Вы справились ✳': 'You did it ✳', 'Спасибо, что нашли время для себя. Возьмите это спокойствие с собой.': 'Thank you for making time for yourself. Carry this calm with you.',
-    'Ⅱ  Пауза': 'Ⅱ  Pause', '▶  Запустить': '▶  Start', '{done} из {total} выполнено': '{done} of {total} completed',
-    'Отметить шаг «{title}» выполненным': 'Mark step “{title}” complete',
-    'Шаг {number}': 'Step {number}', 'Переместить шаг {number} вверх': 'Move step {number} up',
-    'Переместить шаг {number} вниз': 'Move step {number} down', 'Удалить': 'Remove',
-    'Название шага': 'Step title', 'Что нужно сделать?': 'What needs to be done?',
-    'Подсказка': 'Hint', 'Небольшое напоминание': 'A little reminder',
-    'Длительность, секунд': 'Duration, seconds', 'Звуковая метка': 'Sound cue', '🔊 Тест': '🔊 Test',
-    'Не удалось прочитать сохранённые ритуалы. Проверьте доступ к хранилищу браузера.': 'Could not read saved rituals. Check browser storage access.',
-    'Сохранение недоступно: не удалось прочитать хранилище браузера.': 'Saving is unavailable because browser storage could not be read.',
-    'Не удалось сохранить ритуал. Проверьте доступ и свободное место в хранилище.': 'Could not save the ritual. Check browser storage access and available space.',
-    'Не удалось очистить ссылку из адресной строки.': 'Could not clear the link from the address bar.',
-    'Ссылка скопирована!': 'Link copied!', 'Не удалось скопировать ссылку автоматически. Скопируйте её вручную:': 'Could not copy the link automatically. Copy it manually:',
-    'Заполните все поля и добавьте хотя бы один шаг. Длительность шага — от 1 до 86400 секунд.': 'Complete all fields and add at least one step. Step duration must be between 1 and 86400 seconds.',
-    'Ритуал сохранён!': 'Ritual saved!', 'Ритуал сохранён к вам!': 'Ritual saved to your list!',
-    'Удалить ритуал «{title}»?': 'Delete ritual “{title}”?', 'Ритуал удалён.': 'Ritual deleted.',
-    'Не удалось открыть ритуал: ссылка повреждена или содержит неверные данные.': 'Could not open the ritual: the link is damaged or contains invalid data.',
-    '☀️ Светлая': '☀️ Light', '🌙 Тёмная': '🌙 Dark', 'Язык': 'Language',
-    'Дата: ____________________': 'Date: ____________________', 'Общая длительность: {duration}': 'Total duration: {duration}',
-    'Не удалось сохранить настройку в браузере.': 'Could not save the preference in this browser.',
-    'Не удалось предотвратить засыпание экрана.': 'Could not keep the screen awake.',
-    'Не удалось освободить блокировку экрана.': 'Could not release the screen wake lock.',
-    'Пройдено: {count}': 'Completed: {count}', '⧉ Дублировать': '⧉ Duplicate',
-    'Экспорт (.json)': 'Export (.json)', 'Импорт (.json)': 'Import (.json)',
-    'Время от запуска или первого выполненного шага, включая паузы.': 'Time from starting or completing the first step, including pauses.',
-    '📋 Скопировать отчёт': '📋 Copy report', 'Отчёт скопирован!': 'Report copied!',
-    'Не удалось скопировать отчёт автоматически. Скопируйте его вручную:': 'Could not copy the report automatically. Copy it manually:',
-    '{steps} • Время: {time}': '{steps} • Time: {time}',
-    'Не удалось прочитать счётчик завершённых ритуалов.': 'Could not read the completed rituals counter.',
-    'Не удалось сохранить счётчик завершённых ритуалов.': 'Could not save the completed rituals counter.',
-    'Ритуал скопирован в «Мои ритуалы».': 'Ritual copied to your list.',
-    'Не удалось экспортировать ритуалы.': 'Could not export rituals.',
-    'Не удалось прочитать файл импорта.': 'Could not read the import file.',
-    'Неверный формат файла: ритуалы не импортированы.': 'Invalid file format: no rituals were imported.',
-    'Импортировано: {added}, пропущено дубликатов: {skipped}.': 'Imported: {added}, duplicates skipped: {skipped}.'
-  };
-  const translations = {
-    ru: Object.fromEntries(Object.keys(english).map((key) => [key, key])),
-    en: english
-  };
-  let language = 'en';
+  // Keep old saved rituals, exports, and shared links compatible.
+  const legacyCategories = new Map([
+    ['\u041a\u0440\u0435\u0430\u0442\u043e\u0440\u044b', 'Creators'],
+    ['\u0423\u0447\u0451\u0431\u0430', 'Study'],
+    ['\u0424\u0440\u0438\u043b\u0430\u043d\u0441 \u0438 \u0440\u0430\u0431\u043e\u0442\u0430', 'Freelance & work'],
+    ['\u0423\u0442\u0440\u043e \u0438 \u0444\u043e\u043a\u0443\u0441', 'Morning & focus'],
+    ['\u0421\u0432\u043e\u0451', 'Personal']
+  ]);
   function t(key, values = {}) {
-    return (translations[language][key] || key).replace(/\{(\w+)\}/g, (match, name) =>
+    return key.replace(/\{(\w+)\}/g, (match, name) =>
       Object.prototype.hasOwnProperty.call(values, name) ? String(values[name]) : match);
   }
   const categoryStyles = {
-    'Креаторы': { color: '#b48065', background: '#fbf0e9', icon: '✳', number: '01' },
-    'Учёба': { color: '#8b81aa', background: '#f1eff9', icon: '✦', number: '02' },
-    'Фриланс и работа': { color: '#bc9871', background: '#faf2e5', icon: '✧', number: '03' },
-    'Утро и фокус': { color: '#7d9d7c', background: '#edf5e9', icon: '☼', number: '04' },
-    'Своё': { color: '#71978b', background: '#eaf5f1', icon: '✳', number: '05' }
+    "Creators": { color: '#b48065', background: '#fbf0e9', icon: '✳', number: '01' },
+    "Study": { color: '#8b81aa', background: '#f1eff9', icon: '✦', number: '02' },
+    "Freelance & work": { color: '#bc9871', background: '#faf2e5', icon: '✧', number: '03' },
+    "Morning & focus": { color: '#7d9d7c', background: '#edf5e9', icon: '☼', number: '04' },
+    "Personal": { color: '#71978b', background: '#eaf5f1', icon: '✳', number: '05' }
   };
   const $ = (id) => document.getElementById(id);
   const elements = Object.fromEntries([
@@ -103,11 +33,11 @@
     'sound', 'steps', 'steps-count', 'back', 'home-link', 'create', 'edit', 'share',
     'save-shared', 'delete-ritual', 'share-note', 'editor', 'editor-back', 'editor-heading', 'editor-form',
     'editor-title', 'editor-category', 'editor-description', 'editor-steps', 'add-step', 'editor-error', 'notice',
-    'theme-toggle', 'lang-en', 'lang-ru', 'print-toggle', 'print-options', 'paper-size', 'print', 'print-sheet', 'page-size',
+    'theme-toggle', 'print-toggle', 'print-options', 'paper-size', 'print', 'print-sheet', 'page-size',
     'completed-count', 'active-step', 'completion', 'completion-summary', 'copy-report', 'duplicate', 'export', 'import', 'import-file'
   ].map((id) => [id, $(id)]));
 
-  let category = 'Все';
+  let category = "All";
   let ritual = null;
   let current = 0;
   let completed = [];
@@ -125,7 +55,6 @@
   let editorReturn = 'gallery';
   let draftSteps = [];
   let noticeTimer;
-  let noticeKey = '';
   let wakeLock = null;
   let wakeGeneration = 0;
   let wakePending = false;
@@ -133,81 +62,23 @@
   let finishedAt = null;
   let runCounted = false;
   let completedCount = null;
-  let noticeValues = {};
-
-  const staticTexts = [];
-  const staticAttributes = [];
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  while (walker.nextNode()) {
-    const node = walker.currentNode;
-    const key = node.nodeValue.trim();
-    if (!node.parentElement.closest('[data-i18n]') && Object.prototype.hasOwnProperty.call(english, key)) staticTexts.push({ node, key });
-  }
-  document.querySelectorAll('[placeholder], [aria-label]').forEach((element) => {
-    ['placeholder', 'aria-label'].forEach((attribute) => {
-      const key = element.getAttribute(attribute);
-      if (key && Object.prototype.hasOwnProperty.call(english, key)) staticAttributes.push({ element, attribute, key });
-    });
-  });
-  elements['editor-category'].querySelectorAll('option').forEach((option) => { option.value = option.textContent; });
-
-  function localizedRitual(item) {
-    const translation = language === 'en' && templates.includes(item) && window.ritualTemplateTranslations[item.id];
-    if (!translation) return item;
-    return { ...item, title: translation.title, description: translation.description,
-      steps: item.steps.map((step, index) => ({ ...step, title: translation.steps[index][0], hint: translation.steps[index][1] })) };
-  }
 
   function persistPreference(key, value) {
     try {
       localStorage.setItem(key, value);
     } catch (error) {
-      notify('Не удалось сохранить настройку в браузере.', true);
+      notify("Could not save the preference in this browser.", true);
     }
   }
 
   function applyTheme(dark) {
     document.documentElement.classList.toggle('dark', dark);
-    elements['theme-toggle'].textContent = t(dark ? '🌙 Тёмная' : '☀️ Светлая');
+    elements['theme-toggle'].textContent = t(dark ? "🌙 Dark" : "☀️ Light");
     elements['theme-toggle'].setAttribute('aria-pressed', String(dark));
-  }
-
-  function applyLanguage() {
-    document.documentElement.lang = language;
-    document.title = t('Micro Rituals — чек-листы с таймером и ритуалы для фокуса');
-    staticTexts.forEach(({ node, key }) => { node.nodeValue = node.nodeValue.replace(node.nodeValue.trim(), t(key)); });
-    staticAttributes.forEach(({ element, attribute, key }) => element.setAttribute(attribute, t(key)));
-    document.querySelectorAll('[data-i18n]').forEach((element) => { element.textContent = t(element.dataset.i18n); });
-    document.querySelectorAll('[data-i18n-aria-label]').forEach((element) => { element.setAttribute('aria-label', t(element.dataset.i18nAriaLabel)); });
-    elements['lang-en'].setAttribute('aria-pressed', String(language === 'en'));
-    elements['lang-ru'].setAttribute('aria-pressed', String(language === 'ru'));
-    elements['lang-en'].classList.toggle('bg-[#e8f1e4]', language === 'en');
-    elements['lang-ru'].classList.toggle('bg-[#e8f1e4]', language === 'ru');
-    applyTheme(document.documentElement.classList.contains('dark'));
-    if (!elements.notice.hidden && noticeKey) elements.notice.textContent = t(noticeKey, noticeValues);
-    renderCompletedCount();
-    renderFilters();
-    renderCards();
-    if (ritual) {
-      const display = localizedRitual(ritual);
-      elements['player-category'].textContent = t(display.category);
-      elements['player-title'].textContent = display.title;
-      elements['player-description'].textContent = display.description;
-      renderSound();
-      renderPlayer();
-    }
-    if (!elements.editor.hidden) {
-      draftSteps = readDraftSteps();
-      elements['editor-heading'].textContent = t(editorReturn === 'player' ? 'Редактировать ритуал' : 'Новый ритуал');
-      renderEditorSteps();
-      if (!elements['editor-error'].hidden) elements['editor-error'].textContent = t('Заполните все поля и добавьте хотя бы один шаг. Длительность шага — от 1 до 86400 секунд.');
-    }
   }
 
   function notify(message, persistent = false, values = {}) {
     clearTimeout(noticeTimer);
-    noticeKey = message;
-    noticeValues = values;
     elements.notice.textContent = t(message, values);
     elements.notice.hidden = false;
     if (!persistent) noticeTimer = setTimeout(() => { elements.notice.hidden = true; }, 5000);
@@ -223,7 +94,7 @@
   }
 
   function renderCompletedCount() {
-    elements['completed-count'].textContent = t('Пройдено: {count}', { count: completedCount === null ? '—' : completedCount });
+    elements['completed-count'].textContent = t("Completed: {count}", { count: completedCount === null ? '—' : completedCount });
   }
 
   function loadCompletedCount() {
@@ -231,7 +102,7 @@
       completedCount = readCompletedCount();
     } catch (error) {
       completedCount = null;
-      notify('Не удалось прочитать счётчик завершённых ритуалов.', true);
+      notify("Could not read the completed rituals counter.", true);
     }
     renderCompletedCount();
   }
@@ -246,7 +117,7 @@
       completedCount = count + 1;
     } catch (error) {
       completedCount = null;
-      notify('Не удалось сохранить счётчик завершённых ритуалов.', true);
+      notify("Could not save the completed rituals counter.", true);
     }
     renderCompletedCount();
   }
@@ -261,6 +132,11 @@
         soundTypes.includes(step.soundType));
   }
 
+  function normalizeRitual(item) {
+    if (!item || typeof item !== 'object' || !legacyCategories.has(item.category)) return item;
+    return { ...item, category: legacyCategories.get(item.category) };
+  }
+
   function loadCustomRituals() {
     try {
       const saved = localStorage.getItem(storageKey);
@@ -269,7 +145,8 @@
         storageAvailable = true;
         return;
       }
-      const parsed = JSON.parse(saved);
+      let parsed = JSON.parse(saved);
+      if (Array.isArray(parsed)) parsed = parsed.map(normalizeRitual);
       if (!Array.isArray(parsed) || !parsed.every(validRitual) ||
           new Set(parsed.map((item) => item.id)).size !== parsed.length ||
           parsed.some((item) => templates.some((template) => template.id === item.id))) {
@@ -279,13 +156,13 @@
       storageAvailable = true;
     } catch (error) {
       storageAvailable = false;
-      notify('Не удалось прочитать сохранённые ритуалы. Проверьте доступ к хранилищу браузера.', true);
+      notify("Could not read saved rituals. Check browser storage access.", true);
     }
   }
 
   function saveCustomRituals(items) {
     if (!storageAvailable) {
-      notify('Сохранение недоступно: не удалось прочитать хранилище браузера.', true);
+      notify("Saving is unavailable because browser storage could not be read.", true);
       return false;
     }
     try {
@@ -294,7 +171,7 @@
       renderCards();
       return true;
     } catch (error) {
-      notify('Не удалось сохранить ритуал. Проверьте доступ и свободное место в хранилище.', true);
+      notify("Could not save the ritual. Check browser storage access and available space.", true);
       return false;
     }
   }
@@ -325,7 +202,7 @@
   function duration(seconds) {
     const minutes = Math.floor(seconds / 60);
     const rest = seconds % 60;
-    return [minutes ? `${minutes} ${t('мин')}` : '', rest ? `${rest} ${t('сек')}` : ''].filter(Boolean).join(' ');
+    return [minutes ? `${minutes} ${t("min")}` : '', rest ? `${rest} ${t("sec")}` : ''].filter(Boolean).join(' ');
   }
 
   function clock(seconds) {
@@ -334,10 +211,7 @@
   }
 
   function stepCount(count) {
-    if (language === 'en') return `${count} ${count === 1 ? 'step' : 'steps'}`;
-    const lastTwo = count % 100;
-    const last = count % 10;
-    return `${count} ${t(lastTwo >= 11 && lastTwo <= 14 ? 'шагов' : last === 1 ? 'шаг' : last >= 2 && last <= 4 ? 'шага' : 'шагов')}`;
+    return `${count} ${count === 1 ? 'step' : 'steps'}`;
   }
 
   function completedSteps(count) {
@@ -352,23 +226,23 @@
   }
 
   function renderCards() {
-    const query = elements.search.value.trim().toLocaleLowerCase(language);
+    const query = elements.search.value.trim().toLocaleLowerCase('en');
     const visible = [...templates, ...customRituals].filter((item) =>
-      (category === 'Все' || item.category === category) && localizedRitual(item).title.toLocaleLowerCase(language).includes(query)
+      (category === "All" || item.category === category) && item.title.toLocaleLowerCase('en').includes(query)
     );
-    elements['result-count'].textContent = t('Ритуалов: {count}', { count: visible.length });
+    elements['result-count'].textContent = t("Rituals: {count}", { count: visible.length });
     elements['total-count'].textContent = templates.length + customRituals.length;
     elements.empty.hidden = visible.length > 0;
     elements.cards.innerHTML = visible.map((item) => {
       const style = categoryStyles[item.category];
       const total = item.steps.reduce((sum, step) => sum + step.duration, 0);
       const isCustom = customRituals.some((saved) => saved.id === item.id);
-      const display = localizedRitual(item);
+      const display = item;
       return `
         <button type="button" data-id="${escapeHtml(item.id)}" class="card group flex min-h-[245px] w-full flex-col rounded-[20px] border border-[#e9ede6] bg-white p-5 text-left dark:border-[#3a4b3b] dark:bg-[#222e25] sm:p-6">
           <div class="flex w-full items-start justify-between">
             <span class="flex h-11 w-11 items-center justify-center rounded-[14px] text-xl" style="background:${style.background};color:${style.color}" aria-hidden="true">${style.icon}</span>
-            ${isCustom ? `<span class="rounded-full bg-[#edf5e9] px-2.5 py-1 text-[10px] font-bold text-[#72916f]">${t('Мой')}</span>` : `<span class="text-[10px] font-bold tracking-wider text-[#d0d8cd]">${style.number} / 04</span>`}
+            ${isCustom ? `<span class="rounded-full bg-[#edf5e9] px-2.5 py-1 text-[10px] font-bold text-[#72916f]">${t("Mine")}</span>` : `<span class="text-[10px] font-bold tracking-wider text-[#d0d8cd]">${style.number} / 04</span>`}
           </div>
           <span class="mt-5 text-[10px] font-extrabold uppercase tracking-[.13em]" style="color:${style.color}">${escapeHtml(t(item.category))}</span>
           <span class="mt-2 text-[18px] font-extrabold leading-tight tracking-[-.04em] text-[#2c382d]">${escapeHtml(display.title)}</span>
@@ -389,7 +263,7 @@
     if (!Audio) {
       audioError = true;
       renderSound();
-      if (preview) notify('Звук недоступен в этом браузере.');
+      if (preview) notify("Sound is unavailable in this browser.");
       return;
     }
     try {
@@ -398,7 +272,7 @@
         audioContext.resume().catch(() => {
           audioError = true;
           renderSound();
-          if (preview) notify('Не удалось воспроизвести звук.');
+          if (preview) notify("Could not play the sound.");
         });
       }
       const notes = type === 'complete' ? [523.25, 659.25, 783.99] :
@@ -411,7 +285,7 @@
         oscillator.type = 'sine';
         oscillator.frequency.value = frequency;
         gain.gain.setValueAtTime(0.0001, start);
-        gain.gain.exponentialRampToValueAtTime(0.09, start + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.135, start + 0.025);
         gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.45);
         oscillator.connect(gain);
         gain.connect(audioContext.destination);
@@ -421,14 +295,14 @@
     } catch (error) {
       audioError = true;
       renderSound();
-      if (preview) notify('Не удалось воспроизвести звук.');
+      if (preview) notify("Could not play the sound.");
     }
   }
 
   function renderSound() {
-    elements.sound.textContent = t(audioError ? '♫  Звук недоступен' : soundEnabled ? '♫  Звук: Вкл' : '♫  Звук: Выкл');
+    elements.sound.textContent = t(audioError ? "♫  Sound unavailable" : soundEnabled ? "♫  Sound: On" : "♫  Sound: Off");
     elements.sound.setAttribute('aria-pressed', String(soundEnabled && !audioError));
-    elements.sound.title = audioError ? t('Не удалось воспроизвести звук в этом браузере.') : '';
+    elements.sound.title = audioError ? t("Could not play sound in this browser.") : '';
   }
 
   async function requestWakeLock() {
@@ -446,7 +320,7 @@
         lock.addEventListener('release', () => { if (wakeLock === lock) wakeLock = null; });
       }
     } catch (error) {
-      if (running && generation === wakeGeneration) notify('Не удалось предотвратить засыпание экрана.');
+      if (running && generation === wakeGeneration) notify("Could not keep the screen awake.");
     } finally {
       wakePending = false;
       if (running && (generation !== wakeGeneration || discarded)) requestWakeLock();
@@ -460,7 +334,7 @@
     if (wakeLock) {
       const lock = wakeLock;
       wakeLock = null;
-      lock.release().catch(() => notify('Не удалось освободить блокировку экрана.'));
+      lock.release().catch(() => notify("Could not release the screen wake lock."));
     }
   }
 
@@ -517,7 +391,7 @@
   function renderTiming() {
     const finished = completed.every(Boolean);
     elements.timer.textContent = clock(remaining);
-    elements['timer-status'].textContent = t(finished ? 'До следующей встречи' : running ? 'Не торопитесь, вы на верном пути' : 'Всё готово, когда готовы вы');
+    elements['timer-status'].textContent = t(finished ? "Until next time" : running ? "Take your time, you are doing great" : "Ready whenever you are");
     const total = ritual.steps.reduce((sum, item) => sum + item.duration, 0);
     const elapsed = ritual.steps.reduce((sum, item, index) => sum + (completed[index] ? item.duration : index === current ? item.duration - remaining : 0), 0);
     const percent = Math.min(100, Math.max(0, Math.floor(elapsed / total * 100)));
@@ -528,29 +402,29 @@
 
   function renderPlayer() {
     const finished = completed.every(Boolean);
-    const display = localizedRitual(ritual);
+    const display = ritual;
     const step = display.steps[current];
-    elements['step-label'].textContent = finished ? t('Ритуал завершён') : t('Шаг {current} из {total}', { current: current + 1, total: ritual.steps.length });
+    elements['step-label'].textContent = finished ? t("Ritual complete") : t("Step {current} of {total}", { current: current + 1, total: ritual.steps.length });
     elements['active-step'].hidden = finished;
     elements.completion.hidden = !finished;
     elements['step-title'].textContent = step.title;
     elements['step-hint'].textContent = step.hint;
     if (finished && finishedAt !== null) {
-      elements['completion-summary'].textContent = t('{steps} • Время: {time}', {
+      elements['completion-summary'].textContent = t("{steps} • Time: {time}", {
         steps: completedSteps(ritual.steps.length),
         time: clock(Math.max(0, Math.floor((finishedAt - startedAt) / 1000)))
       });
     }
     renderTiming();
-    elements.toggle.textContent = t(running ? 'Ⅱ  Пауза' : '▶  Запустить');
+    elements.toggle.textContent = t(running ? "Ⅱ  Pause" : "▶  Start");
     elements.toggle.disabled = finished;
     elements.next.disabled = finished;
     elements.toggle.classList.toggle('opacity-50', finished);
     elements.next.classList.toggle('opacity-50', finished);
-    elements['steps-count'].textContent = t('{done} из {total} выполнено', { done: completed.filter(Boolean).length, total: ritual.steps.length });
+    elements['steps-count'].textContent = t("{done} of {total} completed", { done: completed.filter(Boolean).length, total: ritual.steps.length });
     elements.steps.innerHTML = display.steps.map((item, index) => `
       <div class="step-row flex items-center gap-3 rounded-2xl border border-[#e9eee6] bg-white px-4 py-4 dark:border-[#3a4b3b] dark:bg-[#222e25] sm:px-5 ${index === current && !finished ? 'active' : ''}">
-        <input type="checkbox" class="step-check h-5 w-5 shrink-0 cursor-pointer" data-check="${index}" aria-label="${escapeHtml(t('Отметить шаг «{title}» выполненным', { title: item.title }))}" ${completed[index] ? 'checked' : ''}>
+        <input type="checkbox" class="step-check h-5 w-5 shrink-0 cursor-pointer" data-check="${index}" aria-label="${escapeHtml(t("Mark step “{title}” complete", { title: item.title }))}" ${completed[index] ? 'checked' : ''}>
         <button type="button" data-step="${index}" class="min-w-0 flex-1 text-left" ${index === current && !finished ? 'aria-current="step"' : ''}>
           <span class="block text-sm font-bold ${completed[index] ? 'text-[#a5b1a2] line-through' : 'text-[#425743]'}">${escapeHtml(item.title)}</span>
           <span class="mt-1 block text-xs leading-5 text-[#a2aea0]">${escapeHtml(item.hint)}</span>
@@ -569,7 +443,7 @@
     current = 0;
     completed = item.steps.map(() => false);
     remaining = item.steps[0].duration;
-    const display = localizedRitual(item);
+    const display = item;
     elements['player-category'].textContent = t(item.category);
     elements['player-title'].textContent = display.title;
     elements['player-description'].textContent = display.description;
@@ -593,7 +467,7 @@
       try {
         history.replaceState(null, '', url.href);
       } catch (error) {
-        notify('Не удалось очистить ссылку из адресной строки.');
+        notify("Could not clear the link from the address bar.");
       }
     }
   }
@@ -623,20 +497,20 @@
     elements['editor-steps'].innerHTML = draftSteps.map((step, index) => `
       <div data-editor-step class="rounded-[20px] border border-[#e0e9dd] bg-white p-5 dark:border-[#3a4b3b] dark:bg-[#222e25] sm:p-6">
         <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-sm font-extrabold text-[#526b54]">${t('Шаг {number}', { number: index + 1 })}</h3>
+          <h3 class="text-sm font-extrabold text-[#526b54]">${t("Step {number}", { number: index + 1 })}</h3>
           <div class="flex gap-1">
-            <button type="button" data-action="up" data-index="${index}" aria-label="${t('Переместить шаг {number} вверх', { number: index + 1 })}" ${index === 0 ? 'disabled' : ''} class="rounded-lg border border-[#e2e8de] px-3 py-1.5 text-sm disabled:opacity-30">↑</button>
-            <button type="button" data-action="down" data-index="${index}" aria-label="${t('Переместить шаг {number} вниз', { number: index + 1 })}" ${index === draftSteps.length - 1 ? 'disabled' : ''} class="rounded-lg border border-[#e2e8de] px-3 py-1.5 text-sm disabled:opacity-30">↓</button>
-            <button type="button" data-action="remove" data-index="${index}" class="rounded-lg px-3 py-1.5 text-xs font-bold text-[#a87f70]">${t('Удалить')}</button>
+            <button type="button" data-action="up" data-index="${index}" aria-label="${t("Move step {number} up", { number: index + 1 })}" ${index === 0 ? 'disabled' : ''} class="rounded-lg border border-[#e2e8de] px-3 py-1.5 text-sm disabled:opacity-30">↑</button>
+            <button type="button" data-action="down" data-index="${index}" aria-label="${t("Move step {number} down", { number: index + 1 })}" ${index === draftSteps.length - 1 ? 'disabled' : ''} class="rounded-lg border border-[#e2e8de] px-3 py-1.5 text-sm disabled:opacity-30">↓</button>
+            <button type="button" data-action="remove" data-index="${index}" class="rounded-lg px-3 py-1.5 text-xs font-bold text-[#a87f70]">${t("Remove")}</button>
           </div>
         </div>
         <div class="grid gap-4 sm:grid-cols-2">
-          <label class="block text-xs font-bold text-[#718570]">${t('Название шага')}<input data-field="title" required maxlength="120" class="${inputClass}" value="${escapeHtml(step.title)}" placeholder="${t('Что нужно сделать?')}"></label>
-          <label class="block text-xs font-bold text-[#718570]">${t('Подсказка')}<input data-field="hint" required maxlength="300" class="${inputClass}" value="${escapeHtml(step.hint)}" placeholder="${t('Небольшое напоминание')}"></label>
-          <label class="block text-xs font-bold text-[#718570]">${t('Длительность, секунд')}<input data-field="duration" type="number" inputmode="numeric" min="1" max="86400" step="1" required class="${inputClass}" value="${escapeHtml(step.duration)}"></label>
-          <div><label class="block text-xs font-bold text-[#718570]">${t('Звуковая метка')}
+          <label class="block text-xs font-bold text-[#718570]">${t("Step title")}<input data-field="title" required maxlength="120" class="${inputClass}" value="${escapeHtml(step.title)}" placeholder="${t("What needs to be done?")}"></label>
+          <label class="block text-xs font-bold text-[#718570]">${t("Hint")}<input data-field="hint" required maxlength="300" class="${inputClass}" value="${escapeHtml(step.hint)}" placeholder="${t("A little reminder")}"></label>
+          <label class="block text-xs font-bold text-[#718570]">${t("Duration, seconds")}<input data-field="duration" type="number" inputmode="numeric" min="1" max="86400" step="1" required class="${inputClass}" value="${escapeHtml(step.duration)}"></label>
+          <div><label class="block text-xs font-bold text-[#718570]">${t("Sound cue")}
             <select data-field="soundType" class="${inputClass}">${soundTypes.map((type) => `<option value="${type}" ${type === step.soundType ? 'selected' : ''}>${type}</option>`).join('')}</select>
-          </label><button type="button" data-action="test" data-index="${index}" class="mt-2 text-xs font-bold text-[#71916f]">${t('🔊 Тест')}</button></div>
+          </label><button type="button" data-action="test" data-index="${index}" class="mt-2 text-xs font-bold text-[#71916f]">${t("🔊 Test")}</button></div>
         </div>
       </div>`).join('');
   }
@@ -646,10 +520,10 @@
     if (running) remaining = Math.max(0, (deadline - Date.now()) / 1000);
     stopTimer();
     editingId = item && !sharedRitual && customRituals.some((saved) => saved.id === item.id) ? item.id : null;
-    const display = item ? localizedRitual(item) : null;
-    elements['editor-heading'].textContent = t(item ? 'Редактировать ритуал' : 'Новый ритуал');
+    const display = item ? item : null;
+    elements['editor-heading'].textContent = t(item ? "Edit ritual" : "New ritual");
     elements['editor-title'].value = item ? display.title : '';
-    elements['editor-category'].value = item ? item.category : 'Своё';
+    elements['editor-category'].value = item ? item.category : "Personal";
     elements['editor-description'].value = item ? display.description : '';
     draftSteps = item ? copyRitual(display).steps : [{ id: newId(), title: '', hint: '', duration: 60, soundType: 'start' }];
     elements['editor-error'].hidden = true;
@@ -661,7 +535,7 @@
   }
 
   function encodeRitual(item) {
-    const bytes = new TextEncoder().encode(JSON.stringify(copyRitual(localizedRitual(item), item.id)));
+    const bytes = new TextEncoder().encode(JSON.stringify(copyRitual(item, item.id)));
     let binary = '';
     for (const byte of bytes) binary += String.fromCharCode(byte);
     return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -671,7 +545,7 @@
     if (!/^[A-Za-z0-9_-]+$/.test(value)) throw new Error('Invalid encoding');
     const binary = atob(value.replace(/-/g, '+').replace(/_/g, '/'));
     const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
-    const item = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+    const item = normalizeRitual(JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes)));
     if (!validRitual(item)) throw new Error('Invalid ritual');
     return copyRitual(item, newId());
   }
@@ -689,7 +563,7 @@
   function shareRitual() {
     const url = new URL(window.location.href);
     url.searchParams.set('ritual', encodeRitual(ritual));
-    copyText(url.href, 'Ссылка скопирована!', 'Не удалось скопировать ссылку автоматически. Скопируйте её вручную:');
+    copyText(url.href, "Link copied!", "Could not copy the link automatically. Copy it manually:");
   }
 
   function copyReport() {
@@ -697,11 +571,11 @@
     const count = ritual.steps.length;
     const steps = completedSteps(count);
     const elapsed = clock(Math.max(0, Math.floor((finishedAt - startedAt) / 1000)));
-    const date = new Intl.DateTimeFormat(language === 'ru' ? 'ru-RU' : 'en-US', {
+    const date = new Intl.DateTimeFormat('en-US', {
       day: '2-digit', month: '2-digit', year: 'numeric'
     }).format(new Date(finishedAt));
-    const text = `✅ ${localizedRitual(ritual).title} — ${steps} (${elapsed}) • ${date}`;
-    copyText(text, 'Отчёт скопирован!', 'Не удалось скопировать отчёт автоматически. Скопируйте его вручную:');
+    const text = `✅ ${ritual.title} — ${steps} (${elapsed}) • ${date}`;
+    copyText(text, "Report copied!", "Could not copy the report automatically. Copy it manually:");
   }
 
   function exportRituals() {
@@ -719,7 +593,7 @@
       link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch (error) {
-      notify('Не удалось экспортировать ритуалы.', true);
+      notify("Could not export rituals.", true);
     }
   }
 
@@ -728,7 +602,7 @@
     try {
       text = await file.text();
     } catch (error) {
-      notify('Не удалось прочитать файл импорта.', true);
+      notify("Could not read the import file.", true);
       return;
     }
     let items;
@@ -736,9 +610,10 @@
       const data = JSON.parse(text);
       items = Array.isArray(data) ? data :
         data && data.format === 'quiet-hour-rituals' && data.version === 1 ? data.rituals : null;
+      if (Array.isArray(items)) items = items.map(normalizeRitual);
       if (!Array.isArray(items) || !items.every(validRitual)) throw new Error('Invalid ritual package');
     } catch (error) {
-      notify('Неверный формат файла: ритуалы не импортированы.', true);
+      notify("Invalid file format: no rituals were imported.", true);
       return;
     }
     loadCustomRituals();
@@ -752,19 +627,19 @@
     }
     if (additions.length && !saveCustomRituals([...customRituals, ...additions])) return;
     renderCards();
-    notify('Импортировано: {added}, пропущено дубликатов: {skipped}.', false, {
+    notify("Imported: {added}, duplicates skipped: {skipped}.", false, {
       added: additions.length, skipped: items.length - additions.length
     });
   }
 
   function printRitual() {
-    const display = localizedRitual(ritual);
+    const display = ritual;
     const total = display.steps.reduce((sum, step) => sum + step.duration, 0);
     const size = elements['paper-size'].value === 'letter' ? 'letter' : 'A4';
     elements['page-size'].textContent = `@page { size: ${size}; margin: 18mm; }`;
     elements['print-sheet'].innerHTML = `
       <h1>${escapeHtml(display.title)}</h1>
-      <div class="print-meta">${escapeHtml(t('Общая длительность: {duration}', { duration: duration(total) }))}<br>${t('Дата: ____________________')}</div>
+      <div class="print-meta">${escapeHtml(t("Total duration: {duration}", { duration: duration(total) }))}<br>${t("Date: ____________________")}</div>
       ${display.steps.map((step) => `<div class="print-row"><span class="print-box"></span><div class="print-content"><strong>${escapeHtml(step.title)}</strong><div class="print-hint">${escapeHtml(step.hint)}</div></div><span class="print-duration">${duration(step.duration)}</span></div>`).join('')}`;
     window.print();
   }
@@ -774,12 +649,6 @@
     applyTheme(dark);
     persistPreference('quiet-hour-theme', dark ? 'dark' : 'light');
   });
-  ['en', 'ru'].forEach((value) => elements[`lang-${value}`].addEventListener('click', () => {
-    if (language === value) return;
-    language = value;
-    applyLanguage();
-    persistPreference('quiet-hour-language', value);
-  }));
   elements['print-toggle'].addEventListener('click', () => {
     elements['print-options'].hidden = !elements['print-options'].hidden;
     elements['print-toggle'].setAttribute('aria-expanded', String(!elements['print-options'].hidden));
@@ -808,8 +677,8 @@
   elements.duplicate.addEventListener('click', () => {
     loadCustomRituals();
     if (!storageAvailable) return;
-    const item = copyRitual(localizedRitual(ritual));
-    if (saveCustomRituals([...customRituals, item])) notify('Ритуал скопирован в «Мои ритуалы».');
+    const item = copyRitual(ritual);
+    if (saveCustomRituals([...customRituals, item])) notify("Ritual copied to your list.");
   });
   elements.export.addEventListener('click', exportRituals);
   elements.import.addEventListener('click', () => elements['import-file'].click());
@@ -865,7 +734,7 @@
       }))
     };
     if (!validRitual(item)) {
-      elements['editor-error'].textContent = t('Заполните все поля и добавьте хотя бы один шаг. Длительность шага — от 1 до 86400 секунд.');
+      elements['editor-error'].textContent = t("Complete all fields and add at least one step. Step duration must be between 1 and 86400 seconds.");
       elements['editor-error'].hidden = false;
       return;
     }
@@ -873,7 +742,7 @@
     if (!saveCustomRituals(items)) return;
     clearShareUrl();
     openRitual(item);
-    notify('Ритуал сохранён!');
+    notify("Ritual saved!");
   });
   elements['save-shared'].addEventListener('click', () => {
     const item = copyRitual(ritual);
@@ -883,13 +752,13 @@
     sharedRitual = false;
     elements['save-shared'].hidden = true;
     elements['delete-ritual'].hidden = false;
-    notify('Ритуал сохранён к вам!');
+    notify("Ritual saved to your list!");
   });
   elements['delete-ritual'].addEventListener('click', () => {
-    if (!window.confirm(t('Удалить ритуал «{title}»?', { title: ritual.title }))) return;
+    if (!window.confirm(t("Delete ritual “{title}”?", { title: ritual.title }))) return;
     if (!saveCustomRituals(customRituals.filter((item) => item.id !== ritual.id))) return;
     showGallery();
-    notify('Ритуал удалён.');
+    notify("Ritual deleted.");
   });
   elements.back.addEventListener('click', showGallery);
   elements['home-link'].addEventListener('click', (event) => {
@@ -971,22 +840,21 @@
 
   let savedTheme = null;
   try {
-    const savedLanguage = localStorage.getItem('quiet-hour-language');
-    if (savedLanguage === 'en' || savedLanguage === 'ru') language = savedLanguage;
     savedTheme = localStorage.getItem('quiet-hour-theme');
   } catch (error) {
-    notify('Не удалось сохранить настройку в браузере.', true);
+    notify("Could not save the preference in this browser.", true);
   }
   applyTheme(savedTheme === 'dark' || (savedTheme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches));
   loadCustomRituals();
   loadCompletedCount();
-  applyLanguage();
+  renderFilters();
+  renderCards();
   const sharedValue = new URL(window.location.href).searchParams.get('ritual');
   if (sharedValue !== null) {
     try {
       openRitual(decodeRitual(sharedValue), true);
     } catch (error) {
-      notify('Не удалось открыть ритуал: ссылка повреждена или содержит неверные данные.', true);
+      notify("Could not open the ritual: the link is damaged or contains invalid data.", true);
     }
   }
 })();

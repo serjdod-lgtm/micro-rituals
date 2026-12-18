@@ -1,11 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KH7PFFS5"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f9f6">
@@ -73,16 +68,13 @@
 
   <header class="border-b border-[#e8ebe4] bg-[#fbfcf9] dark:border-[#3a4b3b] dark:bg-[#222e25]">
     <div class="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-3 px-5 py-5 sm:px-8">
-      <a href="#" id="home-link" class="flex items-center gap-2.5" aria-label="Micro Rituals — back to rituals" data-i18n-aria-label="Micro Rituals — к шаблонам">
+      <a href="#" id="home-link" class="flex items-center gap-2.5" aria-label="Micro Rituals — back to rituals">
         <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#dcebd8] text-[#456b4b]"><svg class="h-6 w-6"><use href="#icon-sparkle"></use></svg></span>
         <span class="text-[17px] font-extrabold tracking-[-.05em]">Micro Rituals<span class="text-[#8ead8a]">.</span></span>
       </a>
-      <span class="hidden text-xs font-semibold tracking-wide text-[#8b978a] lg:block">МАЛЕНЬКИЕ ШАГИ. БОЛЬШИЕ ПЕРЕМЕНЫ.</span>
+      <span class="hidden text-xs font-semibold tracking-wide text-[#8b978a] lg:block">SMALL STEPS. BIG CHANGES.</span>
       <div class="flex flex-wrap items-center gap-2">
         <button id="theme-toggle" type="button" class="rounded-full border border-[#dce7d8] bg-white px-3 py-2 text-xs font-bold text-[#526b54] dark:border-[#3a4b3b] dark:bg-[#222e25] dark:text-[#e4eee2]"></button>
-        <div class="flex items-center rounded-full border border-[#dce7d8] bg-white p-1 text-xs font-bold dark:border-[#3a4b3b] dark:bg-[#222e25]" aria-label="Язык">
-          <button id="lang-en" type="button" class="rounded-full px-2 py-1">EN</button><span aria-hidden="true">|</span><button id="lang-ru" type="button" class="rounded-full px-2 py-1">RU</button>
-        </div>
       </div>
     </div>
   </header>
@@ -91,10 +83,10 @@
     <section id="gallery">
       <div class="relative overflow-hidden border-b border-[#e6ebe2] pb-10 pt-12 sm:pb-14 sm:pt-16">
         <div class="relative z-10 max-w-2xl">
-          <div class="mb-5 inline-flex items-center gap-2 rounded-full bg-[#e8f1e4] px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[.13em] text-[#65866a]"><span class="h-1.5 w-1.5 rounded-full bg-[#83a881]"></span> Немного времени для важного</div>
-          <h1 class="display-font max-w-[650px] text-[40px] font-semibold leading-[1.12] tracking-[-.055em] sm:text-[62px]"><span data-i18n="Микро-ритуалы">Micro Rituals</span> <span class="text-[#83a481]" data-i18n="для фокуса каждый день.">for everyday focus.</span></h1>
-          <p class="mt-5 max-w-lg text-sm leading-7 text-[#7c897c] sm:text-[15px]" data-i18n="Пошаговые чек-листы с таймером и звуковыми сигналами, мгновенным обменом по ссылке и экспортом PDF в форматах A4 / US Letter.">Timed step-by-step checklists with audio cues, instant link sharing, and A4 / US Letter PDF export.</p>
-          <button id="create" type="button" class="mt-7 rounded-xl bg-[#304d38] px-5 py-3.5 text-sm font-bold text-white hover:bg-[#416a49]">+ Создать свой ритуал</button>
+          <div class="mb-5 inline-flex items-center gap-2 rounded-full bg-[#e8f1e4] px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[.13em] text-[#65866a]"><span class="h-1.5 w-1.5 rounded-full bg-[#83a881]"></span> A little time for what matters</div>
+          <h1 class="display-font max-w-[650px] text-[40px] font-semibold leading-[1.12] tracking-[-.055em] sm:text-[62px]"><span>Micro Rituals</span> <span class="text-[#83a481]">for everyday focus.</span></h1>
+          <p class="mt-5 max-w-lg text-sm leading-7 text-[#7c897c] sm:text-[15px]">Timed step-by-step checklists with audio cues, instant link sharing, and A4 / US Letter PDF export.</p>
+          <button id="create" type="button" class="mt-7 rounded-xl bg-[#304d38] px-5 py-3.5 text-sm font-bold text-white hover:bg-[#416a49]">+ Create your own ritual</button>
           <p id="completed-count" class="mt-4 text-xs font-bold text-[#849582]" aria-live="polite"></p>
         </div>
         <div aria-hidden="true" class="absolute -right-20 top-2 hidden h-64 w-64 rounded-full border border-[#e5ede0] lg:block"><div class="absolute inset-8 rounded-full border border-[#e5ede0]"></div><div class="absolute inset-16 rounded-full bg-[#eaf2e6]"></div><svg class="absolute left-[102px] top-[102px] h-14 w-14 text-[#a2bfa0]"><use href="#icon-sparkle"></use></svg></div>
@@ -102,102 +94,102 @@
 
       <div class="pb-20 pt-10">
         <div class="flex flex-col justify-between gap-5 md:flex-row md:items-end">
-          <div><p class="mb-2 text-[10px] font-extrabold uppercase tracking-[.18em] text-[#8da38a]">Найдите свой момент</p><h2 class="text-[25px] font-extrabold tracking-[-.045em]">Библиотека ритуалов <span class="ml-1 align-middle text-sm font-semibold text-[#a5b0a2]" id="total-count">12</span></h2></div>
+          <div><p class="mb-2 text-[10px] font-extrabold uppercase tracking-[.18em] text-[#8da38a]">Find your moment</p><h2 class="text-[25px] font-extrabold tracking-[-.045em]">Ritual library <span class="ml-1 align-middle text-sm font-semibold text-[#a5b0a2]" id="total-count">12</span></h2></div>
           <label class="relative block w-full md:w-[270px]">
-            <span class="sr-only">Поиск по названию</span>
+            <span class="sr-only">Search by title</span>
             <svg class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9ba99a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 4 4" stroke-linecap="round"></path></svg>
-            <input id="search" type="search" placeholder="Найти ритуал..." class="h-11 w-full rounded-xl border border-[#e2e8de] bg-white pl-11 pr-4 text-sm outline-none placeholder:text-[#a8b2a7] focus:border-[#9dbb9b]">
+            <input id="search" type="search" placeholder="Find a ritual..." class="h-11 w-full rounded-xl border border-[#e2e8de] bg-white pl-11 pr-4 text-sm outline-none placeholder:text-[#a8b2a7] focus:border-[#9dbb9b]">
           </label>
         </div>
-        <div id="filters" class="mt-7 flex flex-wrap gap-2" aria-label="Категории ритуалов"></div>
-        <div class="mb-5 mt-9 flex items-center justify-between"><p id="result-count" class="text-xs font-semibold text-[#9aa79a]" aria-live="polite"></p><span class="text-xs text-[#b3bdb0]">Выберите то, что нужно сейчас <span aria-hidden="true">↘</span></span></div>
+        <div id="filters" class="mt-7 flex flex-wrap gap-2" aria-label="Ritual categories"></div>
+        <div class="mb-5 mt-9 flex items-center justify-between"><p id="result-count" class="text-xs font-semibold text-[#9aa79a]" aria-live="polite"></p><span class="text-xs text-[#b3bdb0]">Choose what you need right now <span aria-hidden="true">↘</span></span></div>
         <div id="cards" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
-        <p id="empty" class="rounded-2xl border border-dashed border-[#dce6d9] py-16 text-center text-sm text-[#849183]" hidden>Ничего не найдено. Попробуйте другой запрос или категорию.</p>
+        <p id="empty" class="rounded-2xl border border-dashed border-[#dce6d9] py-16 text-center text-sm text-[#849183]" hidden>Nothing found. Try another search or category.</p>
         <div class="mt-10 flex flex-wrap gap-2 border-t border-[#e6ebe2] pt-6">
-          <button id="export" type="button" class="rounded-xl border border-[#e1e9de] bg-white px-4 py-2.5 text-xs font-bold text-[#526b54] hover:bg-[#f5f8f3]">Экспорт (.json)</button>
-          <button id="import" type="button" class="rounded-xl border border-[#e1e9de] bg-white px-4 py-2.5 text-xs font-bold text-[#526b54] hover:bg-[#f5f8f3]">Импорт (.json)</button>
+          <button id="export" type="button" class="rounded-xl border border-[#e1e9de] bg-white px-4 py-2.5 text-xs font-bold text-[#526b54] hover:bg-[#f5f8f3]">Export (.json)</button>
+          <button id="import" type="button" class="rounded-xl border border-[#e1e9de] bg-white px-4 py-2.5 text-xs font-bold text-[#526b54] hover:bg-[#f5f8f3]">Import (.json)</button>
           <input id="import-file" type="file" accept=".json,application/json" hidden>
         </div>
       </div>
     </section>
 
     <section id="player" class="mx-auto max-w-[820px] pb-20 pt-9" hidden>
-      <button id="back" class="mb-8 inline-flex items-center gap-2 text-sm font-bold text-[#7c8e7c] hover:text-[#304b38]"><span aria-hidden="true">←</span> Назад к шаблонам</button>
+      <button id="back" class="mb-8 inline-flex items-center gap-2 text-sm font-bold text-[#7c8e7c] hover:text-[#304b38]"><span aria-hidden="true">←</span> Back to rituals</button>
       <div class="mb-7 flex flex-wrap items-end justify-between gap-4">
         <div><p id="player-category" class="mb-2 text-[10px] font-extrabold uppercase tracking-[.18em] text-[#8da38a]"></p><h1 id="player-title" class="text-3xl font-extrabold tracking-[-.05em] sm:text-4xl"></h1><p id="player-description" class="mt-2 text-sm leading-6 text-[#8a9789]"></p></div>
-        <button id="sound" type="button" aria-pressed="true" class="rounded-full border border-[#e1e9de] bg-white px-4 py-2.5 text-xs font-bold text-[#718570]">♫ &nbsp; Звук: Вкл</button>
+        <button id="sound" type="button" aria-pressed="true" class="rounded-full border border-[#e1e9de] bg-white px-4 py-2.5 text-xs font-bold text-[#718570]">♫ &nbsp; Sound: On</button>
       </div>
       <div class="mb-5 flex flex-wrap gap-2">
-        <button id="edit" type="button" class="rounded-xl border border-[#e1e9de] bg-white px-4 py-2.5 text-xs font-bold text-[#526b54] hover:bg-[#f5f8f3]">✏️ Редактировать</button>
-        <button id="share" type="button" class="rounded-xl border border-[#e1e9de] bg-white px-4 py-2.5 text-xs font-bold text-[#526b54] hover:bg-[#f5f8f3]">🔗 Поделиться</button>
-        <button id="duplicate" type="button" class="rounded-xl border border-[#e1e9de] bg-white px-4 py-2.5 text-xs font-bold text-[#526b54] hover:bg-[#f5f8f3]">⧉ Дублировать</button>
-        <button id="print-toggle" type="button" class="rounded-xl border border-[#e1e9de] bg-white px-4 py-2.5 text-xs font-bold text-[#526b54] hover:bg-[#f5f8f3]" aria-expanded="false">🖨️ Печать / PDF</button>
-        <button id="save-shared" type="button" class="rounded-xl bg-[#e8f1e4] px-4 py-2.5 text-xs font-bold text-[#526b54] hover:bg-[#dcebd8]" hidden>Сохранить к себе</button>
-        <button id="delete-ritual" type="button" class="rounded-xl border border-[#f1e5df] bg-white px-4 py-2.5 text-xs font-bold text-[#a87f70] hover:bg-[#fbf4f1]" hidden>Удалить ритуал</button>
+        <button id="edit" type="button" class="rounded-xl border border-[#e1e9de] bg-white px-4 py-2.5 text-xs font-bold text-[#526b54] hover:bg-[#f5f8f3]">✏️ Edit</button>
+        <button id="share" type="button" class="rounded-xl border border-[#e1e9de] bg-white px-4 py-2.5 text-xs font-bold text-[#526b54] hover:bg-[#f5f8f3]">🔗 Share</button>
+        <button id="duplicate" type="button" class="rounded-xl border border-[#e1e9de] bg-white px-4 py-2.5 text-xs font-bold text-[#526b54] hover:bg-[#f5f8f3]">⧉ Duplicate</button>
+        <button id="print-toggle" type="button" class="rounded-xl border border-[#e1e9de] bg-white px-4 py-2.5 text-xs font-bold text-[#526b54] hover:bg-[#f5f8f3]" aria-expanded="false">🖨️ Print / PDF</button>
+        <button id="save-shared" type="button" class="rounded-xl bg-[#e8f1e4] px-4 py-2.5 text-xs font-bold text-[#526b54] hover:bg-[#dcebd8]" hidden>Save to my rituals</button>
+        <button id="delete-ritual" type="button" class="rounded-xl border border-[#f1e5df] bg-white px-4 py-2.5 text-xs font-bold text-[#a87f70] hover:bg-[#fbf4f1]" hidden>Delete ritual</button>
       </div>
       <div id="print-options" class="mb-5 flex flex-wrap items-center gap-3 rounded-xl border border-[#e1e9de] bg-white p-4 dark:border-[#3a4b3b] dark:bg-[#222e25]" hidden>
-        <label for="paper-size" class="text-xs font-bold text-[#526b54]">Формат страницы</label>
+        <label for="paper-size" class="text-xs font-bold text-[#526b54]">Paper size</label>
         <select id="paper-size" class="rounded-lg border border-[#e2e8de] bg-white px-3 py-2 text-sm text-[#304b38] dark:border-[#3a4b3b] dark:bg-[#19241c] dark:text-[#e4eee2]"><option value="A4">A4</option><option value="letter">US Letter</option></select>
-        <button id="print" type="button" class="rounded-xl bg-[#304d38] px-4 py-2.5 text-xs font-bold text-white">Распечатать / Сохранить PDF</button>
+        <button id="print" type="button" class="rounded-xl bg-[#304d38] px-4 py-2.5 text-xs font-bold text-white">Print / Save PDF</button>
       </div>
-      <p id="share-note" class="-mt-2 mb-5 text-xs leading-5 text-[#9aa79a]" hidden>Локальная ссылка работает только там, где доступен этот файл. Для обмена между устройствами разместите приложение на сайте.</p>
+      <p id="share-note" class="-mt-2 mb-5 text-xs leading-5 text-[#9aa79a]" hidden>A local link works only where this file is available. To share across devices, host the app on a website.</p>
       <div class="rounded-[24px] border border-[#e0e9dd] bg-white p-6 shadow-[0_12px_40px_rgba(47,74,50,0.04)] sm:p-9">
-        <div class="flex items-center justify-between gap-4"><span id="step-label" class="rounded-full bg-[#edf5e9] px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[.12em] text-[#72916f]"></span><span class="text-xs font-semibold text-[#a6b1a3]">ВАШ МОМЕНТ <span aria-hidden="true">✳</span></span></div>
+        <div class="flex items-center justify-between gap-4"><span id="step-label" class="rounded-full bg-[#edf5e9] px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[.12em] text-[#72916f]"></span><span class="text-xs font-semibold text-[#a6b1a3]">YOUR MOMENT <span aria-hidden="true">✳</span></span></div>
         <div id="active-step" class="py-9 text-center sm:py-12">
           <h2 id="step-title" class="text-2xl font-extrabold tracking-[-.04em]"></h2>
           <p id="step-hint" class="mx-auto mt-3 max-w-md text-sm leading-6 text-[#91a08e]"></p>
-          <div id="timer" class="display-font mt-8 text-7xl font-medium tracking-[-.07em] text-[#344e39] sm:text-8xl" aria-label="Оставшееся время">00:00</div>
-          <p id="timer-status" class="mt-3 text-[10px] font-bold uppercase tracking-[.2em] text-[#aab7a6]">Всё готово, когда готовы вы</p>
+          <div id="timer" class="display-font mt-8 text-7xl font-medium tracking-[-.07em] text-[#344e39] sm:text-8xl" aria-label="Time remaining">00:00</div>
+          <p id="timer-status" class="mt-3 text-[10px] font-bold uppercase tracking-[.2em] text-[#aab7a6]">Ready whenever you are</p>
         </div>
         <div id="completion" class="py-9 text-center sm:py-12" hidden>
           <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#edf5e9] text-2xl text-[#72916f]" aria-hidden="true">✓</div>
-          <h2 class="mt-5 text-2xl font-extrabold tracking-[-.04em]">Вы справились ✳</h2>
-          <p class="mx-auto mt-3 max-w-md text-sm leading-6 text-[#91a08e]">Спасибо, что нашли время для себя. Возьмите это спокойствие с собой.</p>
+          <h2 class="mt-5 text-2xl font-extrabold tracking-[-.04em]">You did it ✳</h2>
+          <p class="mx-auto mt-3 max-w-md text-sm leading-6 text-[#91a08e]">Thank you for making time for yourself. Carry this calm with you.</p>
           <p id="completion-summary" class="mt-6 text-sm font-bold text-[#526b54]"></p>
-          <p class="mt-2 text-xs text-[#91a08e]">Время от запуска или первого выполненного шага, включая паузы.</p>
-          <button id="copy-report" type="button" class="mt-6 rounded-xl bg-[#304d38] px-5 py-3 text-sm font-bold text-white hover:bg-[#416a49]">📋 Скопировать отчёт</button>
+          <p class="mt-2 text-xs text-[#91a08e]">Time from starting or completing the first step, including pauses.</p>
+          <button id="copy-report" type="button" class="mt-6 rounded-xl bg-[#304d38] px-5 py-3 text-sm font-bold text-white hover:bg-[#416a49]">📋 Copy report</button>
         </div>
-        <div class="mb-2 flex justify-between text-xs font-bold"><span class="text-[#849582]">Общий прогресс</span><span id="progress-text" class="text-[#789576]">0%</span></div>
-        <div id="progress" class="h-2 overflow-hidden rounded-full bg-[#edf1ea]" role="progressbar" aria-label="Общий прогресс" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-fill" class="h-full rounded-full bg-[#88aa83] transition-[width] duration-300" style="width: 0%"></div></div>
+        <div class="mb-2 flex justify-between text-xs font-bold"><span class="text-[#849582]">Overall progress</span><span id="progress-text" class="text-[#789576]">0%</span></div>
+        <div id="progress" class="h-2 overflow-hidden rounded-full bg-[#edf1ea]" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-fill" class="h-full rounded-full bg-[#88aa83] transition-[width] duration-300" style="width: 0%"></div></div>
         <div class="mt-7 flex flex-wrap justify-center gap-2.5">
-          <button id="toggle" class="min-w-[155px] rounded-xl bg-[#304d38] px-5 py-3.5 text-sm font-bold text-white hover:bg-[#416a49]">▶ &nbsp; Запустить</button>
-          <button id="next" class="rounded-xl border border-[#e2e9df] px-5 py-3.5 text-sm font-bold text-[#526b54] hover:bg-[#f5f8f3]">Следующий шаг →</button>
-          <button id="reset" class="rounded-xl border border-[#e2e9df] px-5 py-3.5 text-sm font-bold text-[#7b8d7a] hover:bg-[#f5f8f3]">Сбросить</button>
+          <button id="toggle" class="min-w-[155px] rounded-xl bg-[#304d38] px-5 py-3.5 text-sm font-bold text-white hover:bg-[#416a49]">▶ &nbsp; Start</button>
+          <button id="next" class="rounded-xl border border-[#e2e9df] px-5 py-3.5 text-sm font-bold text-[#526b54] hover:bg-[#f5f8f3]">Next step →</button>
+          <button id="reset" class="rounded-xl border border-[#e2e9df] px-5 py-3.5 text-sm font-bold text-[#7b8d7a] hover:bg-[#f5f8f3]">Reset</button>
         </div>
       </div>
-      <div class="mb-4 mt-10 flex items-end justify-between"><div><p class="mb-1.5 text-[10px] font-extrabold uppercase tracking-[.18em] text-[#9bae98]">Шаг за шагом</p><h2 class="text-xl font-extrabold tracking-[-.04em]">Ваш ритуал</h2></div><span id="steps-count" class="text-xs font-semibold text-[#a0ada0]"></span></div>
+      <div class="mb-4 mt-10 flex items-end justify-between"><div><p class="mb-1.5 text-[10px] font-extrabold uppercase tracking-[.18em] text-[#9bae98]">Step by step</p><h2 class="text-xl font-extrabold tracking-[-.04em]">Your ritual</h2></div><span id="steps-count" class="text-xs font-semibold text-[#a0ada0]"></span></div>
       <div id="steps" class="space-y-2.5"></div>
-      <p class="mt-5 text-center text-xs leading-5 text-[#a4b0a1]">Отметьте выполненный шаг или выберите любой из списка.</p>
+      <p class="mt-5 text-center text-xs leading-5 text-[#a4b0a1]">Check off a completed step or select any step in the list.</p>
     </section>
 
     <section id="editor" class="mx-auto max-w-[820px] pb-20 pt-9" hidden>
-      <button id="editor-back" type="button" class="mb-8 inline-flex items-center gap-2 text-sm font-bold text-[#7c8e7c] hover:text-[#304b38]">← Отменить и вернуться</button>
-      <p class="mb-2 text-[10px] font-extrabold uppercase tracking-[.18em] text-[#8da38a]">Ваше время, ваши правила</p>
-      <h1 id="editor-heading" class="text-3xl font-extrabold tracking-[-.05em] sm:text-4xl">Новый ритуал</h1>
-      <p class="mt-2 text-sm leading-6 text-[#8a9789]">Соберите небольшие шаги в ритуал, который подходит именно вам.</p>
+      <button id="editor-back" type="button" class="mb-8 inline-flex items-center gap-2 text-sm font-bold text-[#7c8e7c] hover:text-[#304b38]">← Cancel and go back</button>
+      <p class="mb-2 text-[10px] font-extrabold uppercase tracking-[.18em] text-[#8da38a]">Your time, your rules</p>
+      <h1 id="editor-heading" class="text-3xl font-extrabold tracking-[-.05em] sm:text-4xl">New ritual</h1>
+      <p class="mt-2 text-sm leading-6 text-[#8a9789]">Bring small steps together into a ritual that works for you.</p>
       <form id="editor-form" class="mt-7">
         <div class="space-y-5 rounded-[24px] border border-[#e0e9dd] bg-white p-6 sm:p-8">
-          <label class="block text-xs font-bold text-[#718570]">Название ритуала
-            <input id="editor-title" required maxlength="120" class="mt-2 block w-full rounded-xl border border-[#e2e8de] px-4 py-3 text-sm text-[#304b38]" placeholder="Например, спокойное утро">
+          <label class="block text-xs font-bold text-[#718570]">Ritual title
+            <input id="editor-title" required maxlength="120" class="mt-2 block w-full rounded-xl border border-[#e2e8de] px-4 py-3 text-sm text-[#304b38]" placeholder="For example, a calm morning">
           </label>
-          <label class="block text-xs font-bold text-[#718570]">Категория
+          <label class="block text-xs font-bold text-[#718570]">Category
             <select id="editor-category" class="mt-2 block w-full rounded-xl border border-[#e2e8de] bg-white px-4 py-3 text-sm text-[#304b38]">
-              <option>Креаторы</option><option>Учёба</option><option>Фриланс и работа</option><option>Утро и фокус</option><option selected>Своё</option>
+              <option>Creators</option><option>Study</option><option>Freelance & work</option><option>Morning & focus</option><option selected>Personal</option>
             </select>
           </label>
-          <label class="block text-xs font-bold text-[#718570]">Короткое описание
-            <textarea id="editor-description" required maxlength="300" rows="2" class="mt-2 block w-full resize-y rounded-xl border border-[#e2e8de] px-4 py-3 text-sm text-[#304b38]" placeholder="Для чего этот ритуал?"></textarea>
+          <label class="block text-xs font-bold text-[#718570]">Short description
+            <textarea id="editor-description" required maxlength="300" rows="2" class="mt-2 block w-full resize-y rounded-xl border border-[#e2e8de] px-4 py-3 text-sm text-[#304b38]" placeholder="What is this ritual for?"></textarea>
           </label>
         </div>
-        <div class="mb-4 mt-9 flex flex-wrap items-center justify-between gap-3"><h2 class="text-xl font-extrabold tracking-[-.04em]">Шаги ритуала</h2><button id="add-step" type="button" class="rounded-xl border border-[#dce8d9] bg-[#f1f7ee] px-4 py-2.5 text-xs font-bold text-[#526b54]">+ Добавить шаг</button></div>
+        <div class="mb-4 mt-9 flex flex-wrap items-center justify-between gap-3"><h2 class="text-xl font-extrabold tracking-[-.04em]">Ritual steps</h2><button id="add-step" type="button" class="rounded-xl border border-[#dce8d9] bg-[#f1f7ee] px-4 py-2.5 text-xs font-bold text-[#526b54]">+ Add a step</button></div>
         <div id="editor-steps" class="space-y-3"></div>
         <p id="editor-error" role="alert" class="mt-4 text-sm font-semibold text-[#a05247]" hidden></p>
-        <button type="submit" class="mt-6 rounded-xl bg-[#304d38] px-6 py-3.5 text-sm font-bold text-white hover:bg-[#416a49]">Сохранить ритуал</button>
+        <button type="submit" class="mt-6 rounded-xl bg-[#304d38] px-6 py-3.5 text-sm font-bold text-white hover:bg-[#416a49]">Save ritual</button>
       </form>
     </section>
   </main>
   <div id="notice" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 max-w-[calc(100vw-2.5rem)] rounded-2xl bg-[#304d38] px-5 py-4 text-sm font-semibold text-white shadow-lg" hidden></div>
-  <footer class="border-t border-[#e8ebe4] py-6"><div class="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-2 px-5 text-xs text-[#a3aea0] sm:px-8"><span class="font-bold text-[#849582]">Micro Rituals<span class="text-[#a3bea0]">.</span></span><span>Создано для маленьких пауз и больших идей.</span></div></footer>
+  <footer class="border-t border-[#e8ebe4] py-6"><div class="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-2 px-5 text-xs text-[#a3aea0] sm:px-8"><span class="font-bold text-[#849582]">Micro Rituals<span class="text-[#a3bea0]">.</span></span><span>Made for small pauses and big ideas.</span></div></footer>
   <article id="print-sheet" aria-hidden="true"></article>
 </body>
 </html>
