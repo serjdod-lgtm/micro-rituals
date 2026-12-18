@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f9f6">
-  <meta name="description" content="Создавайте микро-ритуалы и чек-листы, сосредотачивайтесь на важном и делитесь своими привычками.">
-  <meta property="og:title" content="Тихий час — конструктор микро-ритуалов">
-  <meta property="og:description" content="Простые ритуалы и чек-листы для фокуса, учёбы, работы и творчества.">
+  <meta name="description" content="Micro Rituals: step-by-step checklists with timers, audio cues, instant link sharing, and A4 / US Letter PDF export.">
+  <meta property="og:title" content="Micro Rituals — Timed Checklists &amp; Focus Routines">
+  <meta property="og:description" content="Build step-by-step rituals with timers and audio cues, share them by link, and print or export to A4 / US Letter PDF.">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23304d38'/%3E%3Crect x='14' y='14' width='36' height='36' rx='10' fill='none' stroke='%23dcebd8' stroke-width='4'/%3E%3Cpath d='m22 32 7 7 14-15' fill='none' stroke='%23dcebd8' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <title>Тихий час — микро-ритуалы на каждый день</title>
+  <title>Micro Rituals — Timed Checklists &amp; Focus Routines</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { darkMode: 'class' };</script>
   <script defer src="templates.js"></script>
@@ -68,9 +68,9 @@
 
   <header class="border-b border-[#e8ebe4] bg-[#fbfcf9] dark:border-[#3a4b3b] dark:bg-[#222e25]">
     <div class="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-3 px-5 py-5 sm:px-8">
-      <a href="#" id="home-link" class="flex items-center gap-2.5" aria-label="Тихий час — к шаблонам">
+      <a href="#" id="home-link" class="flex items-center gap-2.5" aria-label="Micro Rituals — back to rituals" data-i18n-aria-label="Micro Rituals — к шаблонам">
         <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#dcebd8] text-[#456b4b]"><svg class="h-6 w-6"><use href="#icon-sparkle"></use></svg></span>
-        <span class="text-[17px] font-extrabold tracking-[-.05em]">тихий час<span class="text-[#8ead8a]">.</span></span>
+        <span class="text-[17px] font-extrabold tracking-[-.05em]">Micro Rituals<span class="text-[#8ead8a]">.</span></span>
       </a>
       <span class="hidden text-xs font-semibold tracking-wide text-[#8b978a] lg:block">МАЛЕНЬКИЕ ШАГИ. БОЛЬШИЕ ПЕРЕМЕНЫ.</span>
       <div class="flex flex-wrap items-center gap-2">
@@ -87,8 +87,8 @@
       <div class="relative overflow-hidden border-b border-[#e6ebe2] pb-10 pt-12 sm:pb-14 sm:pt-16">
         <div class="relative z-10 max-w-2xl">
           <div class="mb-5 inline-flex items-center gap-2 rounded-full bg-[#e8f1e4] px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[.13em] text-[#65866a]"><span class="h-1.5 w-1.5 rounded-full bg-[#83a881]"></span> Немного времени для важного</div>
-          <h1 class="display-font max-w-[650px] text-[40px] font-semibold leading-[1.12] tracking-[-.055em] sm:text-[62px]">Хороший день<br>начинается <span class="text-[#83a481]">с малого.</span></h1>
-          <p class="mt-5 max-w-lg text-sm leading-7 text-[#7c897c] sm:text-[15px]">Небольшие ритуалы, которые помогают замедлиться, собраться с мыслями и сделать первый шаг.</p>
+          <h1 class="display-font max-w-[650px] text-[40px] font-semibold leading-[1.12] tracking-[-.055em] sm:text-[62px]"><span data-i18n="Микро-ритуалы">Micro Rituals</span> <span class="text-[#83a481]" data-i18n="для фокуса каждый день.">for everyday focus.</span></h1>
+          <p class="mt-5 max-w-lg text-sm leading-7 text-[#7c897c] sm:text-[15px]" data-i18n="Пошаговые чек-листы с таймером и звуковыми сигналами, мгновенным обменом по ссылке и экспортом PDF в форматах A4 / US Letter.">Timed step-by-step checklists with audio cues, instant link sharing, and A4 / US Letter PDF export.</p>
           <button id="create" type="button" class="mt-7 rounded-xl bg-[#304d38] px-5 py-3.5 text-sm font-bold text-white hover:bg-[#416a49]">+ Создать свой ритуал</button>
           <p id="completed-count" class="mt-4 text-xs font-bold text-[#849582]" aria-live="polite"></p>
         </div>
@@ -192,7 +192,7 @@
     </section>
   </main>
   <div id="notice" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 max-w-[calc(100vw-2.5rem)] rounded-2xl bg-[#304d38] px-5 py-4 text-sm font-semibold text-white shadow-lg" hidden></div>
-  <footer class="border-t border-[#e8ebe4] py-6"><div class="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-2 px-5 text-xs text-[#a3aea0] sm:px-8"><span class="font-bold text-[#849582]">тихий час<span class="text-[#a3bea0]">.</span></span><span>Создано для маленьких пауз и больших идей.</span></div></footer>
+  <footer class="border-t border-[#e8ebe4] py-6"><div class="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-2 px-5 text-xs text-[#a3aea0] sm:px-8"><span class="font-bold text-[#849582]">Micro Rituals<span class="text-[#a3bea0]">.</span></span><span>Создано для маленьких пауз и больших идей.</span></div></footer>
   <article id="print-sheet" aria-hidden="true"></article>
 </body>
 </html>

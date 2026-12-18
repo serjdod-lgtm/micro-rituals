@@ -7,12 +7,12 @@
   const storageKey = 'quiet-hour-custom-rituals';
   const completedKey = 'quiet-hour-completed-count';
   const english = {
-    'тихий час': 'quiet hour', 'Тихий час — к шаблонам': 'Quiet hour — back to rituals',
-    'Тихий час — микро-ритуалы на каждый день': 'Quiet hour — everyday micro-rituals',
+    'Micro Rituals': 'Micro Rituals', 'Micro Rituals — к шаблонам': 'Micro Rituals — back to rituals',
+    'Micro Rituals — чек-листы с таймером и ритуалы для фокуса': 'Micro Rituals — Timed Checklists & Focus Routines',
     'МАЛЕНЬКИЕ ШАГИ. БОЛЬШИЕ ПЕРЕМЕНЫ.': 'SMALL STEPS. BIG CHANGES.',
     'Немного времени для важного': 'A little time for what matters',
-    'Хороший день': 'A good day', 'начинается': 'starts', 'с малого.': 'with a small step.',
-    'Небольшие ритуалы, которые помогают замедлиться, собраться с мыслями и сделать первый шаг.': 'Small rituals to help you slow down, gather your thoughts and take the first step.',
+    'Микро-ритуалы': 'Micro Rituals', 'для фокуса каждый день.': 'for everyday focus.',
+    'Пошаговые чек-листы с таймером и звуковыми сигналами, мгновенным обменом по ссылке и экспортом PDF в форматах A4 / US Letter.': 'Timed step-by-step checklists with audio cues, instant link sharing, and A4 / US Letter PDF export.',
     '+ Создать свой ритуал': '+ Create your own ritual', 'Найдите свой момент': 'Find your moment',
     'Библиотека ритуалов': 'Ritual library', 'Поиск по названию': 'Search by title',
     'Найти ритуал...': 'Find a ritual...', 'Категории ритуалов': 'Ritual categories',
@@ -83,7 +83,7 @@
     ru: Object.fromEntries(Object.keys(english).map((key) => [key, key])),
     en: english
   };
-  let language = 'ru';
+  let language = 'en';
   function t(key, values = {}) {
     return (translations[language][key] || key).replace(/\{(\w+)\}/g, (match, name) =>
       Object.prototype.hasOwnProperty.call(values, name) ? String(values[name]) : match);
@@ -141,7 +141,7 @@
   while (walker.nextNode()) {
     const node = walker.currentNode;
     const key = node.nodeValue.trim();
-    if (Object.prototype.hasOwnProperty.call(english, key)) staticTexts.push({ node, key });
+    if (!node.parentElement.closest('[data-i18n]') && Object.prototype.hasOwnProperty.call(english, key)) staticTexts.push({ node, key });
   }
   document.querySelectorAll('[placeholder], [aria-label]').forEach((element) => {
     ['placeholder', 'aria-label'].forEach((attribute) => {
@@ -174,9 +174,11 @@
 
   function applyLanguage() {
     document.documentElement.lang = language;
-    document.title = t('Тихий час — микро-ритуалы на каждый день');
+    document.title = t('Micro Rituals — чек-листы с таймером и ритуалы для фокуса');
     staticTexts.forEach(({ node, key }) => { node.nodeValue = node.nodeValue.replace(node.nodeValue.trim(), t(key)); });
     staticAttributes.forEach(({ element, attribute, key }) => element.setAttribute(attribute, t(key)));
+    document.querySelectorAll('[data-i18n]').forEach((element) => { element.textContent = t(element.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-aria-label]').forEach((element) => { element.setAttribute('aria-label', t(element.dataset.i18nAriaLabel)); });
     elements['lang-en'].setAttribute('aria-pressed', String(language === 'en'));
     elements['lang-ru'].setAttribute('aria-pressed', String(language === 'ru'));
     elements['lang-en'].classList.toggle('bg-[#e8f1e4]', language === 'en');
@@ -711,7 +713,7 @@
       const url = URL.createObjectURL(new Blob([data], { type: 'application/json;charset=utf-8' }));
       const link = document.createElement('a');
       link.href = url;
-      link.download = 'quiet-hour-rituals.json';
+      link.download = 'micro-rituals.json';
       document.body.append(link);
       link.click();
       link.remove();
