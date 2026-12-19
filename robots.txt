@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://serjdod-lgtm.github.io/micro-rituals/sitemap.xml
+Sitemap: https://microrituals.fans/sitemap.xml
