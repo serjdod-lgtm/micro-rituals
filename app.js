@@ -47,6 +47,7 @@
   let animation = 0;
   let soundEnabled = true;
   let audioContext = null;
+  let audioCompressor = null;
   let audioError = false;
   let customRituals = [];
   let storageAvailable = true;
@@ -244,7 +245,7 @@
             <span class="flex h-11 w-11 items-center justify-center rounded-[14px] text-xl" style="background:${style.background};color:${style.color}" aria-hidden="true">${style.icon}</span>
             ${isCustom ? `<span class="rounded-full bg-[#edf5e9] px-2.5 py-1 text-[10px] font-bold text-[#72916f]">${t("Mine")}</span>` : `<span class="text-[10px] font-bold tracking-wider text-[#d0d8cd]">${style.number} / 04</span>`}
           </div>
-          <span class="mt-5 text-[10px] font-extrabold uppercase tracking-[.13em]" style="color:${style.color}">${escapeHtml(t(item.category))}</span>
+          <span class="card-category mt-5 text-[10px] font-extrabold uppercase tracking-[.13em]" style="color:${style.color}">${escapeHtml(t(item.category))}</span>
           <span class="mt-2 text-[18px] font-extrabold leading-tight tracking-[-.04em] text-[#2c382d]">${escapeHtml(display.title)}</span>
           <span class="mt-2 flex-1 text-[13px] leading-5 text-[#95a093]">${escapeHtml(display.description)}</span>
           <span class="mt-5 flex w-full items-center gap-4 border-t border-[#f1f3ef] pt-4 text-[11px] font-bold text-[#9ba99a]">
@@ -268,6 +269,15 @@
     }
     try {
       audioContext = audioContext || new Audio();
+      if (!audioCompressor) {
+        audioCompressor = audioContext.createDynamicsCompressor();
+        audioCompressor.threshold.value = -12;
+        audioCompressor.knee.value = 0;
+        audioCompressor.ratio.value = 20;
+        audioCompressor.attack.value = 0;
+        audioCompressor.release.value = 0.15;
+        audioCompressor.connect(audioContext.destination);
+      }
       if (audioContext.state === 'suspended') {
         audioContext.resume().catch(() => {
           audioError = true;
@@ -285,10 +295,10 @@
         oscillator.type = 'sine';
         oscillator.frequency.value = frequency;
         gain.gain.setValueAtTime(0.0001, start);
-        gain.gain.exponentialRampToValueAtTime(0.135, start + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.27, start + 0.025);
         gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.45);
         oscillator.connect(gain);
-        gain.connect(audioContext.destination);
+        gain.connect(audioCompressor);
         oscillator.start(start);
         oscillator.stop(start + 0.46);
       });
@@ -462,8 +472,9 @@
 
   function clearShareUrl() {
     const url = new URL(window.location.href);
-    if (url.searchParams.has('ritual')) {
+    if (url.searchParams.has('ritual') || url.searchParams.has('template')) {
       url.searchParams.delete('ritual');
+      url.searchParams.delete('template');
       try {
         history.replaceState(null, '', url.href);
       } catch (error) {
@@ -562,6 +573,7 @@
 
   function shareRitual() {
     const url = new URL(window.location.href);
+    url.searchParams.delete('template');
     url.searchParams.set('ritual', encodeRitual(ritual));
     copyText(url.href, "Link copied!", "Could not copy the link automatically. Copy it manually:");
   }
@@ -849,12 +861,17 @@
   loadCompletedCount();
   renderFilters();
   renderCards();
-  const sharedValue = new URL(window.location.href).searchParams.get('ritual');
+  const params = new URL(window.location.href).searchParams;
+  const sharedValue = params.get('ritual');
   if (sharedValue !== null) {
     try {
       openRitual(decodeRitual(sharedValue), true);
     } catch (error) {
       notify("Could not open the ritual: the link is damaged or contains invalid data.", true);
     }
+  } else if (params.has('template')) {
+    const template = templates.find((item) => item.id === params.get('template'));
+    if (template) openRitual(template);
+    else notify("Could not open the ritual: the template was not found.", true);
   }
 })();
